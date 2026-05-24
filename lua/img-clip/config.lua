@@ -9,6 +9,9 @@ M.api_opts = {}
 M.opts = {}
 
 local defaults = {
+  -- security option: disable executing project-local .img-clip.lua files
+  load_project_config = false, ---@type boolean
+
   default = {
     -- file and directory options
     dir_path = "assets", ---@type string
@@ -153,6 +156,11 @@ end
 ---can be either the default config or the config from the config file
 ---@return table
 M.get_config = function()
+  if M.opts.load_project_config == false then
+    M.config_file = "Disabled (.img-clip.lua)"
+    return M.opts
+  end
+
   -- use cached config if available
   local dir_path = vim.fn.expand("%:p:h")
   if M.configs[dir_path] and M.configs[dir_path] ~= {} then
